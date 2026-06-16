@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用広報AIO診断レポート ｜ キリンホールディングス</title>
+<style>
+  :root{
+    --ink:#0f1419; --ink-2:#3a4654; --ink-3:#6b7785;
+    --line:#e7ebf0; --line-2:#eef1f5;
+    --bg:#f6f8fb; --card:#ffffff;
+    --brand:#b3000c;            /* キリンの赤を意識した診断アクセント */
+    --brand-soft:#fbeaeb;
+    --danger:#d6332e; --danger-soft:#fdecec;
+    --warn:#c47d00;  --warn-soft:#fdf3e0;
+    --good:#117a52;  --good-soft:#e7f4ee;
+    --navy:#101a2c;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 28px rgba(16,24,40,.06);
+    --shadow-lg:0 20px 60px rgba(16,24,40,.12);
+    font-feature-settings:"palt";
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.7;
+    -webkit-font-smoothing:antialiased; letter-spacing:.01em;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ===== Top bar ===== */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  .topbar .row{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em}
+  .logo .mark{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900}
+  .logo .pill{font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 10px;letter-spacing:.04em}
+  .topbar nav{display:flex;gap:4px}
+  .topbar nav a{font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:7px 11px;border-radius:8px;font-weight:600;transition:.15s}
+  .topbar nav a:hover{background:var(--line-2);color:var(--ink)}
+  @media(max-width:860px){.topbar nav{display:none}}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(165deg,#0e1626 0%,#1a2842 60%,#24344f 100%);color:#fff;padding:54px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(179,0,12,.35),transparent 65%);filter:blur(10px)}
+  .hero .wrap{position:relative;z-index:2}
+  .meta-strip{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#aebbcf;margin-bottom:22px}
+  .meta-strip b{color:#fff;font-weight:700}
+  .meta-strip .dot{color:#46597a}
+  .hero h1{font-size:14px;font-weight:700;color:#9fb0c9;letter-spacing:.06em;margin-bottom:18px}
+  .hero .head{font-size:33px;line-height:1.42;font-weight:800;letter-spacing:-.01em;max-width:840px}
+  .hero .head .hl{color:#ff7a72}
+  .hero .head .hl2{color:#7fe3b6}
+  .hero .sub{margin-top:20px;font-size:15px;color:#c6d1e1;max-width:720px;line-height:1.85}
+
+  .twoscore{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;max-width:720px}
+  @media(max-width:640px){.twoscore{grid-template-columns:1fr}}
+  .bigscore{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 24px}
+  .bigscore .lbl{font-size:12.5px;color:#aebbcf;font-weight:600;display:flex;align-items:center;gap:7px}
+  .bigscore .num{font-size:52px;font-weight:800;line-height:1;margin:10px 0 6px;letter-spacing:-.02em}
+  .bigscore.green .num{color:#7fe3b6}
+  .bigscore.red .num{color:#ff8079}
+  .bigscore .note{font-size:13px;color:#c6d1e1}
+  .bigscore .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden}
+  .bigscore .bar i{display:block;height:100%;border-radius:99px}
+  .bigscore.green .bar i{background:#3fcf8e;width:78%}
+  .bigscore.red .bar i{background:#ff6b62;width:31%}
+
+  /* ===== Section frame ===== */
+  section{padding:56px 0}
+  .sec-k{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.1em;text-transform:uppercase}
+  .sec-h{font-size:25px;font-weight:800;letter-spacing:-.01em;margin:9px 0 8px}
+  .sec-d{font-size:14.5px;color:var(--ink-2);max-width:760px;margin-bottom:30px}
+
+  /* ===== Score cards ===== */
+  .scgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.scgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.scgrid{grid-template-columns:1fr}}
+  .sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .sc .t{font-size:12.5px;font-weight:700;color:var(--ink-2);min-height:34px}
+  .sc .v{font-size:30px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;gap:3px;margin-top:6px}
+  .sc .v span{font-size:14px;color:var(--ink-3);font-weight:700}
+  .sc .bar{height:6px;border-radius:99px;background:var(--line-2);margin-top:11px;overflow:hidden}
+  .sc .bar i{display:block;height:100%;border-radius:99px}
+  .sc .tag{display:inline-block;margin-top:11px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+  .t-good{background:var(--good-soft);color:var(--good)} .b-good{background:var(--good)}
+  .t-warn{background:var(--warn-soft);color:var(--warn)} .b-warn{background:var(--warn)}
+  .t-bad{background:var(--danger-soft);color:var(--danger)} .b-bad{background:var(--danger)}
+
+  /* ===== Query answers ===== */
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+  .qhead{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead .qq{flex:1}
+  .qhead .qicon{flex:none;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+  .qhead .qtxt{font-size:15px;font-weight:700;color:var(--ink)}
+  .qhead .qsrc{font-size:11.5px;color:var(--ink-3);margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .qhead .verdict{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-top:1px}
+  .qhead .chev{flex:none;color:var(--ink-3);transition:.25s;margin-top:5px}
+  .qcard.open .chev{transform:rotate(180deg)}
+  .qbody{display:none;padding:0 20px 20px 64px}
+  .qcard.open .qbody{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+  .ai-ans{background:#fbfcfe;border:1px solid var(--line);border-left:3px solid var(--ink-3);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .ai-ans .who{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;margin-bottom:7px;display:block}
+  .ai-ans mark{background:var(--brand-soft);color:var(--brand);font-weight:800;padding:1px 4px;border-radius:4px}
+  .ai-ans .rival{background:#eef3fb;color:#2b4a7a;font-weight:700;padding:1px 4px;border-radius:4px}
+  .annot{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .annot .a{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:8px;display:flex;align-items:center;gap:6px}
+  .annot .a.bad{background:var(--danger-soft);color:var(--danger)}
+  .annot .a.warn{background:var(--warn-soft);color:var(--warn)}
+  .vd-bad{background:var(--danger-soft);color:var(--danger)}
+  .vd-warn{background:var(--warn-soft);color:var(--warn)}
+  .vd-good{background:var(--good-soft);color:var(--good)}
+
+  /* ===== Competitor matrix ===== */
+  .matrix{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line-2);font-size:13.5px}
+  thead th{background:#fbfcfe;font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.02em}
+  thead th.me{color:var(--brand)}
+  tbody td:first-child{font-weight:700;color:var(--ink)}
+  .heat{display:inline-flex;align-items:center;justify-content:center;min-width:62px;padding:5px 8px;border-radius:8px;font-size:11.5px;font-weight:800}
+  .h0{background:#f1f3f6;color:#9aa4b1}
+  .h1{background:#fdecec;color:#d6332e}
+  .h2{background:#fdf3e0;color:#c47d00}
+  .h3{background:#e7f4ee;color:#117a52}
+  td.mecol{background:#fffafa}
+  .matrix .note{padding:14px 16px;font-size:12.5px;color:var(--ink-3);background:#fbfcfe}
+
+  /* ===== Gap cards ===== */
+  .gaps{display:grid;gap:14px}
+  .gap{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  @media(max-width:640px){.gap{grid-template-columns:1fr;}}
+  .gap .side{padding:18px 20px}
+  .gap .want{background:#f7fbf9;border-right:1px solid var(--line-2)}
+  .gap .real{background:#fffafa}
+  .gap .k{font-size:11px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+  .gap .want .k{color:var(--good)}
+  .gap .real .k{color:var(--danger)}
+  .gap .v{font-size:14px;font-weight:600;color:var(--ink);line-height:1.65}
+  .gap .arrow{display:grid;place-items:center;color:var(--ink-3);font-size:18px;background:#fff}
+  @media(max-width:640px){.gap .arrow{padding:6px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}.gap .want{border-right:none}}
+
+  /* ===== Missing evidence ===== */
+  .miss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.miss{grid-template-columns:1fr}}
+  .mi{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow)}
+  .mi .x{flex:none;width:24px;height:24px;border-radius:7px;background:var(--danger-soft);color:var(--danger);display:grid;place-items:center;font-weight:900;font-size:14px}
+  .mi .mt{font-size:13.5px;font-weight:700}
+  .mi .md{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+  /* ===== Action cards ===== */
+  .acts{display:grid;gap:16px}
+  .act{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.2s}
+  .act:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:#dfe4ea}
+  .act::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+  .act .pr{display:inline-block;font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);padding:3px 10px;border-radius:99px;margin-bottom:11px}
+  .act .at{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .act .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 16px}
+  .act .meta .m .ml{font-size:11px;color:var(--ink-3);font-weight:700}
+  .act .meta .m .mv{font-size:13px;font-weight:700;color:var(--ink)}
+  .act .meta .m .mv.up{color:var(--good)}
+  .act .fill{font-size:13.5px;color:var(--ink-2);background:#fbfcfe;border:1px dashed var(--line);border-radius:10px;padding:11px 14px;line-height:1.7}
+  .act .fill b{color:var(--ink)}
+  .act .cta{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:10px;border:none;cursor:pointer;transition:.15s;text-decoration:none}
+  .btn.p{background:var(--brand);color:#fff}
+  .btn.p:hover{background:#960009}
+  .btn.g{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+  .btn.g:hover{background:var(--line-2)}
+
+  /* ===== Callout / footer ===== */
+  .callout{background:linear-gradient(135deg,#0e1626,#1c2c47);color:#fff;border-radius:18px;padding:34px 36px;margin-top:8px}
+  .callout h3{font-size:21px;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+  .callout p{font-size:14.5px;color:#c6d1e1;line-height:1.85;max-width:760px}
+  .callout .cbtn{margin-top:22px}
+  .stance{border-top:1px solid var(--line);margin-top:46px;padding:30px 0 70px;color:var(--ink-3);font-size:12.5px;line-height:1.85}
+  .stance b{color:var(--ink-2)}
+  .stance .si{display:flex;gap:9px;max-width:780px}
+  .stance .si .q{flex:none;color:var(--brand);font-weight:900;font-size:18px;line-height:1.4}
+
+  .anchor{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="wrap row">
+    <div class="logo">
+      <span class="mark">S</span> StoryHub
+      <span class="pill">採用広報AIO診断</span>
+    </div>
+    <nav>
+      <a href="#scores">スコア</a>
+      <a href="#queries">AI回答</a>
+      <a href="#matrix">競合比較</a>
+      <a href="#gaps">ギャップ</a>
+      <a href="#actions">改善アクション</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="wrap">
+    <div class="meta-strip">
+      <span>診断対象：<b>キリンホールディングス株式会社</b></span><span class="dot">●</span>
+      <span>診断日：<b>2026.06.15</b></span><span class="dot">●</span>
+      <span>対象AI：<b>GPT-5 / Gemini / Perplexity / Claude</b></span><span class="dot">●</span>
+      <span>候補者クエリ：<b>32問</b>／競合 <b>4社</b></span>
+    </div>
+    <h1>AI Search Visibility for Recruiting ─ 診断サマリー</h1>
+    <div class="head">
+      候補者がAIに「自分に合う会社」を相談したとき、<br>
+      キリンは<span class="hl2">出てくる</span>。けれど、<span class="hl">伝えたい理由では語られていない。</span>
+    </div>
+    <p class="sub">
+      候補者の約8割が触れるAIの回答で、キリンは「<b style="color:#fff">安定した大手ビール会社</b>」として説明されています。
+      一方、ヘルスサイエンスへの事業変革も、若手の挑戦機会も、AIの推薦理由にはほとんど登場していません。
+      AIはキリンを<b style="color:#fff">知っているのに、いまの魅力を語れていない</b>──これが今回の診断で見えた最大のギャップです。
+    </p>
+
+    <div class="twoscore">
+      <div class="bigscore green">
+        <div class="lbl">◯ AI出現率（AI Visibility）</div>
+        <div class="num">78<span style="font-size:22px">%</span></div>
+        <div class="note">候補者クエリのうち、AI回答にキリンが登場した割合</div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="bigscore red">
+        <div class="lbl">△ メッセージ一致度（Message Fit）</div>
+        <div class="num">31<span style="font-size:22px">/100</span></div>
+        <div class="note">AIの推薦理由が、伝えたい採用メッセージと一致している度合い</div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCORE CARDS ===== -->
+<section id="scores" class="anchor">
+  <div class="wrap">
+    <div class="sec-k">Diagnosis Scores</div>
+    <div class="sec-h">7つの指標で見る、AI上の採用ブランド</div>
+    <p class="sec-d">「出た／出ない」だけでなく、<b>どの文脈でキリンが理解されているか</b>を測定しています。出現率は高い一方、推薦理由・一次情報・鮮度に課題が集中しています。</p>
+    <div class="scgrid">
+      <div class="sc">
+        <div class="t">AI Visibility Score<br>（AI回答への出現率）</div>
+        <div class="v">78<span>/100</span></div>
+        <div class="bar"><i class="b-good" style="width:78%"></i></div>
+        <div class="tag t-good">良好</div>
+      </div>
+      <div class="sc">
+        <div class="t">Recommendation Score<br>（推薦順位の高さ）</div>
+        <div class="v">54<span>/100</span></div>
+        <div class="bar"><i class="b-warn" style="width:54%"></i></div>
+        <div class="tag t-warn">要改善</div>
+      </div>
+      <div class="sc">
+        <div class="t">Message Fit Score<br>（推薦理由の一致）</div>
+        <div class="v">31<span>/100</span></div>
+        <div class="bar"><i class="b-bad" style="width:31%"></i></div>
+        <div class="tag t-bad">課題大</div>
+      </div>
+      <div class="sc">
+        <div class="t">Competitive Position<br>（競合との差別化）</div>
+        <div class="v">38<span>/100</span></div>
+        <div class="bar"><i class="b-bad" style="width:38%"></i></div>
+        <div class="tag t-bad">課題大</div>
+      </div>
+      <div class="sc">
+        <div class="t">Citation / Source Score<br>（参照元の適切さ）</div>
+        <div class="v">42<span>/100</span></div>
+        <div class="bar"><i class="b-warn" style="width:42%"></i></div>
+        <div class="tag t-warn">要改善</div>
+      </div>
+      <div class="sc">
+        <div class="t">Evidence Asset Score<br>（推薦を支える一次情報）</div>
+        <div class="v">29<span>/100</span></div>
+        <div class="bar"><i class="b-bad" style="width:29%"></i></div>
+        <div class="tag t-bad">課題大</div>
+      </div>
+      <div class="sc">
+        <div class="t">Accuracy / Freshness<br>（情報の正確さ・鮮度）</div>
+        <div class="v">47<span>/100</span></div>
+        <div class="bar"><i class="b-warn" style="width:47%"></i></div>
+        <div class="tag t-warn">要改善</div>
+      </div>
+      <div class="sc" style="background:linear-gradient(160deg,#fff,#fbfcfe);border-style:dashed">
+        <div class="t" style="color:var(--brand)">総合判定</div>
+        <div class="v" style="color:var(--brand)">C<span style="color:var(--brand)">+</span></div>
+        <div class="bar"><i class="b-bad" style="width:44%"></i></div>
+        <div class="tag t-bad">「認知あり・理由ずれ」型</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUERY ANSWERS ===== -->
+<section id="queries" class="anchor" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-k">Real AI Answers</div>
+    <div class="sec-h">候補者が実際に受け取っているAIの回答</div>
+    <p class="sec-d">学生・若手候補者がAIに聞きそうな問いを投げ、回答を記録しました。<b>クリックで実際の回答全文</b>を確認できます。キリンが<mark>赤</mark>、競合は<span class="ai-ans" style="all:unset"><span class="rival">青</span></span>でハイライトしています。</p>
+
+    <!-- Q1 -->
+    <div class="qcard">
+      <div class="qhead" onclick="this.parentElement.classList.toggle('open')">
+        <div class="qicon">Q1</div>
+        <div class="qq">
+          <div class="qtxt">食品・飲料メーカーで、新卒におすすめの企業は？</div>
+          <div class="qsrc">GPT-5・Gemini・Perplexity で確認 ／ キリン：3番手・ビール文脈</div>
+        </div>
+        <div class="verdict vd-warn">理由ずれ</div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="qbody">
+        <div class="ai-ans">
+          <span class="who">▸ GPT-5 の回答（抜粋）</span>
+          新卒に人気の食品・飲料メーカーとしては、まず<span class="rival">サントリー</span>が挙げられます。「やってみなはれ」の文化で知られ、若手でも新商品開発に挑戦できる環境が評価されています。次に<span class="rival">味の素</span>は、アミノサイエンスを軸にグローバル・ヘルスケア領域へ展開しており成長性が魅力です。
+          <mark>キリン</mark>や<span class="rival">アサヒ</span>といった大手ビールメーカーも、<u>安定した経営基盤と福利厚生</u>の面で人気があります。…
+        </div>
+        <div class="annot">
+          <span class="a warn">⚠ キリンは「安定・福利厚生」の文脈でのみ登場</span>
+          <span class="a bad">✕ ヘルスサイエンス事業への言及なし</span>
+          <span class="a bad">✕ 「挑戦」枠はサントリーに取られている</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qcard">
+      <div class="qhead" onclick="this.parentElement.classList.toggle('open')">
+        <div class="qicon">Q2</div>
+        <div class="qq">
+          <div class="qtxt">若手から挑戦できる、大手メーカーは？</div>
+          <div class="qsrc">GPT-5・Claude で確認 ／ キリン：未出現</div>
+        </div>
+        <div class="verdict vd-bad">未出現</div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="qbody">
+        <div class="ai-ans">
+          <span class="who">▸ Claude の回答（抜粋）</span>
+          若手のうちから裁量を持って挑戦できる大手メーカーとしては、<span class="rival">サントリー</span>（新商品提案制度）、<span class="rival">ソニー</span>、<span class="rival">リクルート</span>系の事業会社などがよく挙げられます。メーカーで「若手抜擢」を掲げている例では、<span class="rival">花王</span>や<span class="rival">資生堂</span>の名前も挙がります。…
+        </div>
+        <div class="annot">
+          <span class="a bad">✕ キリンは候補リストに一度も登場せず</span>
+          <span class="a bad">✕ 「若手抜擢」軸での想起ゼロ</span>
+          <span class="a warn">⚠ AIが参照できる若手挑戦事例の一次情報が不足</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qcard">
+      <div class="qhead" onclick="this.parentElement.classList.toggle('open')">
+        <div class="qicon">Q3</div>
+        <div class="qq">
+          <div class="qtxt">健康・ヘルスケア領域に強い日本の大手企業は？</div>
+          <div class="qsrc">Perplexity・Gemini で確認 ／ キリン：未出現</div>
+        </div>
+        <div class="verdict vd-bad">未出現</div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="qbody">
+        <div class="ai-ans">
+          <span class="who">▸ Perplexity の回答（抜粋・出典付き）</span>
+          ヘルスケア・予防医療領域に注力している日本企業としては、<span class="rival">味の素</span>（アミノサイエンス）、<span class="rival">明治ホールディングス</span>（機能性食品）、<span class="rival">ロート製薬</span>、<span class="rival">ファンケル</span>などが代表的です。製薬寄りでは<span class="rival">第一三共</span>なども挙げられます。…
+        </div>
+        <div class="annot">
+          <span class="a bad">✕ プラズマ乳酸菌・ヘルスサイエンス事業が想起されていない</span>
+          <span class="a bad">✕ キリンの最重点成長領域が、AI上で「空白」</span>
+          <span class="a warn">⚠ 競合（味の素・明治）が同じ枠を占有</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qcard">
+      <div class="qhead" onclick="this.parentElement.classList.toggle('open')">
+        <div class="qicon">Q4</div>
+        <div class="qq">
+          <div class="qtxt">アサヒとキリン、新卒にはどちらがおすすめ？</div>
+          <div class="qsrc">GPT-5・Gemini で確認 ／ キリン：比較で劣後</div>
+        </div>
+        <div class="verdict vd-warn">比較で劣後</div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="qbody">
+        <div class="ai-ans">
+          <span class="who">▸ GPT-5 の回答（抜粋）</span>
+          どちらも優良企業ですが、傾向は異なります。<span class="rival">アサヒ</span>は近年グローバルM&Aを積極的に進め、海外売上比率が高く「グローバルに挑戦したい人」に向いています。<mark>キリン</mark>は<u>歴史と安定感のある国内基盤が強み</u>で、<u>堅実に働きたい人</u>に向いていると言えるでしょう。…
+        </div>
+        <div class="annot">
+          <span class="a bad">✕ 「グローバル・挑戦」軸はアサヒに帰属</span>
+          <span class="a warn">⚠ キリンは「堅実・安定」=守りの言葉で要約</span>
+          <span class="a bad">✕ ヘルスサイエンス／海外クラフトビール展開が反映されず</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qcard">
+      <div class="qhead" onclick="this.parentElement.classList.toggle('open')">
+        <div class="qicon">Q5</div>
+        <div class="qq">
+          <div class="qtxt">文系でも商品企画・マーケティングに関われる飲料メーカーは？</div>
+          <div class="qsrc">GPT-5・Claude で確認 ／ キリン：言及あるが薄い</div>
+        </div>
+        <div class="verdict vd-warn">理由が薄い</div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="qbody">
+        <div class="ai-ans">
+          <span class="who">▸ GPT-5 の回答（抜粋）</span>
+          飲料メーカーで文系総合職が商品企画・ブランドマーケティングに関わる例は多くあります。特に<span class="rival">サントリー</span>はブランドマネジメント制度が有名で、若手がブランドを任される事例が広く知られています。<mark>キリン</mark>も総合職でマーケティング職はありますが、<u>具体的な事例は確認できませんでした</u>。…
+        </div>
+        <div class="annot">
+          <span class="a warn">⚠ 「事例が確認できない」=一次情報の不在をAIが明言</span>
+          <span class="a bad">✕ 具体的な商品開発ストーリーが引用できる形で存在しない</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== COMPETITIVE MATRIX ===== -->
+<section id="matrix" class="anchor">
+  <div class="wrap">
+    <div class="sec-k">Competitive Position on AI</div>
+    <div class="sec-h">AIは、どの軸で各社を語っているか</div>
+    <p class="sec-d">候補者がAIに企業比較を求めたとき、各社がどの就活軸で<b>強く想起されるか</b>を5段階で評価。キリンは「安定」では最上位ですが、若手が重視する<b>挑戦・成長・ヘルスサイエンス</b>軸で競合に大きく劣後しています。</p>
+    <div class="matrix">
+      <table>
+        <thead>
+          <tr>
+            <th>評価軸（就活で重視される観点）</th>
+            <th class="me">キリン</th>
+            <th>アサヒ</th>
+            <th>サントリー</th>
+            <th>味の素</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>安定性・経営基盤</td><td class="mecol"><span class="heat h3">強い</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h2">中</span></td><td><span class="heat h2">中</span></td></tr>
+          <tr><td>若手の挑戦・抜擢</td><td class="mecol"><span class="heat h1">弱い</span></td><td><span class="heat h2">中</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h2">中</span></td></tr>
+          <tr><td>商品開発・マーケ事例</td><td class="mecol"><span class="heat h1">弱い</span></td><td><span class="heat h2">中</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h2">中</span></td></tr>
+          <tr><td>グローバル展開</td><td class="mecol"><span class="heat h2">中</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h3">強い</span></td></tr>
+          <tr><td>健康・ヘルスサイエンス</td><td class="mecol"><span class="heat h0">想起なし</span></td><td><span class="heat h1">弱い</span></td><td><span class="heat h2">中</span></td><td><span class="heat h3">強い</span></td></tr>
+          <tr><td>成長環境・キャリア</td><td class="mecol"><span class="heat h1">弱い</span></td><td><span class="heat h2">中</span></td><td><span class="heat h3">強い</span></td><td><span class="heat h2">中</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note">凡例：<span class="heat h3" style="min-width:auto">強い</span> 第一想起レベル ／ <span class="heat h2" style="min-width:auto">中</span> 言及あり ／ <span class="heat h1" style="min-width:auto">弱い</span> ほぼ語られない ／ <span class="heat h0" style="min-width:auto">想起なし</span> AI回答に登場せず</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GAP ANALYSIS ===== -->
+<section id="gaps" class="anchor" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-k">Message Gap</div>
+    <div class="sec-h">「伝えたい魅力」と「AIが語る理由」のズレ</div>
+    <p class="sec-d">採用サイトで打ち出している訴求と、AIが実際に説明している内容を突き合わせました。<b>伝えたい魅力ほど、AI上では空白になっています。</b></p>
+    <div class="gaps">
+      <div class="gap">
+        <div class="side want"><div class="k">◯ 伝えたい魅力</div><div class="v">食から医・健康まで広がる「ヘルスサイエンス」への変革企業</div></div>
+        <div class="arrow">→</div>
+        <div class="side real"><div class="k">✕ AIが語る理由</div><div class="v">大手ビールメーカー。健康領域の想起はほぼゼロ</div></div>
+      </div>
+      <div class="gap">
+        <div class="side want"><div class="k">◯ 伝えたい魅力</div><div class="v">若手のうちから新規事業・商品開発に挑戦できる</div></div>
+        <div class="arrow">→</div>
+        <div class="side real"><div class="k">✕ AIが語る理由</div><div class="v">「挑戦」軸はサントリー。キリンは堅実・安定で要約</div></div>
+      </div>
+      <div class="gap">
+        <div class="side want"><div class="k">◯ 伝えたい魅力</div><div class="v">クラフトビール・海外事業でグローバルに展開</div></div>
+        <div class="arrow">→</div>
+        <div class="side real"><div class="k">✕ AIが語る理由</div><div class="v">グローバル軸はアサヒに帰属。国内基盤の強さのみ言及</div></div>
+      </div>
+      <div class="gap">
+        <div class="side want"><div class="k">◯ 伝えたい魅力</div><div class="v">CSV経営・社会課題解決を事業の中心に据える</div></div>
+        <div class="arrow">→</div>
+        <div class="side real"><div class="k">✕ AIが語る理由</div><div class="v">福利厚生・安定性など「待遇」の文脈に偏る</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSING EVIDENCE ===== -->
+<section id="evidence" class="anchor">
+  <div class="wrap">
+    <div class="sec-k">Evidence Gap</div>
+    <div class="sec-h">AIが「推薦理由」に使える一次情報が足りない</div>
+    <p class="sec-d">AIは、参照できる具体的な一次情報がなければ、知名度や古い情報で企業を要約します。今のキリンには、以下の一次情報が<b>AIが引用できる形で公開されていません</b>。これが推薦理由のズレを生んでいる根本原因です。</p>
+    <div class="miss">
+      <div class="mi"><div class="x">!</div><div><div class="mt">若手社員の挑戦事例（職種別）</div><div class="md">入社数年で裁量を持った具体的エピソード。Q2「若手から挑戦」未出現の直接原因。</div></div></div>
+      <div class="mi"><div class="x">!</div><div><div class="mt">商品開発プロジェクトストーリー</div><div class="md">企画から発売までの過程。Q5でAIが「事例が確認できない」と明言。</div></div></div>
+      <div class="mi"><div class="x">!</div><div><div class="mt">ヘルスサイエンス事業の採用文脈記事</div><div class="md">プラズマ乳酸菌等の事業を「働く魅力」として語る一次情報が空白。</div></div></div>
+      <div class="mi"><div class="x">!</div><div><div class="mt">グローバル／海外駐在のキャリアパス</div><div class="md">海外事業の実態が候補者目線で整理されていない。</div></div></div>
+      <div class="mi"><div class="x">!</div><div><div class="mt">職種別の仕事内容・キャリアFAQ</div><div class="md">文系・理系別、職種別の構造化情報がAIに読み取られていない。</div></div></div>
+      <div class="mi"><div class="x">!</div><div><div class="mt">競合との違いを候補者向けに説明する記事</div><div class="md">「アサヒ・サントリーとの違い」をキリン自身の言葉で語る一次情報がない。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIONS ===== -->
+<section id="actions" class="anchor" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-k">Recommended Actions</div>
+    <div class="sec-h">このギャップは、4本のコンテンツから埋められる</div>
+    <p class="sec-d">スコアを動かすために優先度の高いコンテンツを提案します。各コンテンツは<b>「埋まるギャップ」と「想定インパクト」</b>を紐づけています。StoryHubのインタビュー設計・編集でそのまま制作可能です。</p>
+
+    <div class="acts">
+      <div class="act">
+        <span class="pr">優先度 高 ／ Message Fit・Evidence を改善</span>
+        <div class="at">① 若手社員の「挑戦」事例シリーズ（職種別・5本）</div>
+        <div class="meta">
+          <div class="m"><div class="ml">埋まるギャップ</div><div class="mv">Q2 未出現／「若手抜擢」軸の想起ゼロ</div></div>
+          <div class="m"><div class="ml">想定インパクト</div><div class="mv up">Message Fit 31 → 55＋</div></div>
+          <div class="m"><div class="ml">制作形態</div><div class="mv">社員インタビュー</div></div>
+        </div>
+        <div class="fill">入社2〜5年目の社員が<b>裁量を持って動かした具体プロジェクト</b>を、数字と固有名詞で記事化。AIが「若手から挑戦できる企業」の問いで引用できる一次情報になります。</div>
+        <div class="cta">
+          <button class="btn p">このコンテンツを制作する →</button>
+          <button class="btn g">構成案を見る</button>
+        </div>
+      </div>
+
+      <div class="act">
+        <span class="pr">優先度 高 ／ ヘルスサイエンス枠の空白を埋める</span>
+        <div class="at">② ヘルスサイエンス事業「働く魅力」ストーリー</div>
+        <div class="meta">
+          <div class="m"><div class="ml">埋まるギャップ</div><div class="mv">Q3 未出現／健康領域の想起なし</div></div>
+          <div class="m"><div class="ml">想定インパクト</div><div class="mv up">Competitive Position 38 → 60＋</div></div>
+          <div class="m"><div class="ml">制作形態</div><div class="mv">事業×採用ストーリー</div></div>
+        </div>
+        <div class="fill">プラズマ乳酸菌等の事業を、研究・開発・事業化に携わる<b>社員の視点</b>で語る。味の素・明治が占有する「健康に強い企業」枠に、キリンを候補として登場させます。</div>
+        <div class="cta">
+          <button class="btn p">このコンテンツを制作する →</button>
+          <button class="btn g">構成案を見る</button>
+        </div>
+      </div>
+
+      <div class="act">
+        <span class="pr">優先度 中 ／ 「事例が確認できない」を解消</span>
+        <div class="at">③ 商品開発プロジェクト密着ストーリー</div>
+        <div class="meta">
+          <div class="m"><div class="ml">埋まるギャップ</div><div class="mv">Q5 AIが事例不在を明言</div></div>
+          <div class="m"><div class="ml">想定インパクト</div><div class="mv up">Evidence Asset 29 → 50＋</div></div>
+          <div class="m"><div class="ml">制作形態</div><div class="mv">プロジェクト密着記事</div></div>
+        </div>
+        <div class="fill">企画立案から発売までの過程を、文系総合職の関わり方が分かる形でストーリー化。「文系でも商品企画に関われる」問いでAIが引用できる事例になります。</div>
+        <div class="cta">
+          <button class="btn p">このコンテンツを制作する →</button>
+          <button class="btn g">構成案を見る</button>
+        </div>
+      </div>
+
+      <div class="act">
+        <span class="pr">優先度 中 ／ 構造化でAIの読み取り精度を上げる</span>
+        <div class="at">④ 職種別キャリアパス＆採用FAQ（構造化）</div>
+        <div class="meta">
+          <div class="m"><div class="ml">埋まるギャップ</div><div class="mv">Citation／Freshness の低さ</div></div>
+          <div class="m"><div class="ml">想定インパクト</div><div class="mv up">Citation 42 → 65＋</div></div>
+          <div class="m"><div class="ml">制作形態</div><div class="mv">構造化コンテンツ</div></div>
+        </div>
+        <div class="fill">職種・文理別の仕事内容とキャリアパスを、<b>AIが読み取りやすい構造</b>で整備。古い情報や口コミ由来の偏りを、一次情報で上書きしていきます。</div>
+        <div class="cta">
+          <button class="btn p">このコンテンツを制作する →</button>
+          <button class="btn g">構成案を見る</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px">
+      <h3>3か月後、もう一度この画面を見ましょう。</h3>
+      <p>
+        AIの回答は、参照できる一次情報が増えれば変わります。StoryHubは診断で終わらせず、
+        <b style="color:#fff">不足している一次情報をインタビューで引き出し、記事として制作し、Brand Memoryに蓄積</b>します。
+        公開後はAI回答の変化を継続モニタリングし、このスコアがどう動いたかを毎月レポートします。
+      </p>
+      <div class="cbtn">
+        <button class="btn p" style="background:#fff;color:var(--navy)">改善プランの相談に進む →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STANCE / FOOTER ===== -->
+<div class="wrap">
+  <div class="stance">
+    <div class="si">
+      <span class="q">“</span>
+      <div>
+        AI回答は、モデル・時期・質問文・検索連携によって変動します。本診断は<b>「AI検索順位の保証」や「必ず推薦される」ことを約束するものではありません</b>。<br>
+        StoryHubの立場は一貫しています ──<b>AIをハックするのではなく、正確な一次情報と編集知によって、AIにも候補者にも伝わる採用広報資産をつくる。</b>
+        本レポートのスコアは、複数AIへの実クエリ（2026.06.15時点）に基づく観測値です。
+        <div style="margin-top:14px;color:#aab2bd">© StoryHub ／ 採用広報AIO診断（AI Search Visibility for Recruiting）── サンプルレポート（キリンホールディングス様 想定）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 最初の質問カードを開いた状態で表示（インパクト用）
+  document.querySelector('.qcard').classList.add('open');
+  // スムーズスクロールのオフセットはCSS scroll-margin で対応済み
+</script>
+</body>
+</html>
